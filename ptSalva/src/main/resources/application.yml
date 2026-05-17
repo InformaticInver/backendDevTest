@@ -1,0 +1,12 @@
+server:
+  port: 5000
+
+product-api:
+  base-url: http://localhost:3001
+  connect-timeout: 500ms
+  read-timeout: 3s
+
+spring:
+  threads:
+    virtual:
+      enabled: true

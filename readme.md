@@ -31,3 +31,34 @@ The following topics will be considered:
 - Code clarity and maintainability
 - Performance
 - Resilience
+
+## Running ptSalva
+
+From the project root (`<project-root>`):
+
+```bash
+# 1. Start mocks and infrastructure
+cd <project-root>
+docker compose up -d simulado influxdb grafana
+
+# Verify mocks
+curl.exe http://localhost:3001/product/1/similarids
+```
+
+```bash
+# 2. Build and run the application (port 5000)
+cd <project-root>/ptSalva
+./mvnw package -DskipTests          # Windows: mvnw.cmd package -DskipTests
+java -jar target/ptSalva-1.0.0.jar
+
+# Verify the API
+curl.exe http://localhost:5000/product/1/similar
+```
+
+```bash
+# 3. Load test (app must be running)
+cd <project-root>
+docker compose run --rm k6 run scripts/test.js
+```
+
+> Stop the running JAR (`Ctrl+C`) before rebuilding if Maven reports that it cannot rename `target/ptSalva-1.0.0.jar`.
